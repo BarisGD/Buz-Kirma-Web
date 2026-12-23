@@ -30,5 +30,5 @@ let sky=new`)
 .replaceAll('pitch=.248;yaw=.48','pitch=.25;yaw=.525')
 .replace('yaw=g.viewAngles?.[0]??.48,pitch=g.viewAngles?.[1]??.217','yaw=g.viewAngles?.[0]??.525,pitch=g.viewAngles?.[1]??.25')
 .replace('ac,timer,saveOK=true','ac,timer,saveOK=true; if(yaw===.48&&pitch===.248){yaw=.525;pitch=.25}')
-.replace('</html>','<link rel="stylesheet" href="./cabin.css?v=7"><script src="./cabin.js?v=7"></script></html>')
+.replace('</html>','<link rel="stylesheet" href="./cabin.css?v=9"><script src="./cabin.js?v=9"></script></html>')
 }

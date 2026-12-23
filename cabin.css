@@ -46,3 +46,5 @@ body:has(#cabin:not([hidden])) #tag {display:none!important}
 #cabin h2 {font-size:clamp(26px,7vw,35px)}
 #cabin label {cursor:pointer}
 @media(max-width:370px){#cabin label,#cabin button {padding:10px 7px;font-size:13px}}
+#lakeProgress{font:600 15px system-ui;color:#536057;margin:-6px 0 22px}
+#cabin #startLabel{color:white;font:inherit}

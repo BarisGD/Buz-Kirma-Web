@@ -1,6 +1,7 @@
 // Runs after the game script, sharing its live save and graphics settings.
 (() => {
   const menu = $('menu')
+  let opening = true
   const title = menu.firstElementChild
   const card = document.createElement('article')
   card.id = 'cabin'
@@ -9,7 +10,8 @@
     <div class="lake">◆　ÇAM GÖLÜ</div>
     <h2 tabindex="-1"></h2>
     <div id="breakPage">
-      <button id="resume">Devam et <strong>▶</strong></button>
+      <div id="lakeProgress"></div>
+      <button id="resume"><span id="startLabel">Devam et</span> <strong>▶</strong></button>
       <button id="preferences">Ayarlar <strong>›</strong></button>
       <button id="advancedCabin">Görüntü ve kayıt yuvaları <strong>›</strong></button>
       <button id="controls">Kontroller <strong>›</strong></button>
@@ -28,6 +30,10 @@
   const heading = card.querySelector('h2')
   const slider = $('loudness')
   function refresh() {
+    $('lakeProgress').hidden = !opening
+    $('lakeProgress').textContent = zones[g.stage] + '  ·  ' + weight(g.left) + ' kaldı'
+    $('startLabel').textContent = opening ? $('start').textContent.replace('▶','').trim() : 'Devam et'
+    $('advancedCabin').hidden = opening
     slider.value = Math.round(g.volume * 100)
     card.querySelector('output').value = '%' + slider.value
     $('graphics').lastElementChild.textContent = $('quality').textContent.split('•').pop().trim() + ' ›'
@@ -42,7 +48,7 @@
     card.hidden = false
     for (const id of ['breakPage','optionsPage','keysPage']) $(id).hidden = page !== id
     $('returnPage').hidden = page === 'breakPage'
-    heading.textContent = {breakPage:'Oyun duraklatıldı', optionsPage:'Ayarlar', keysPage:'Kontroller'}[page]
+    heading.textContent = {breakPage:opening ? 'Buz Hasadı' : 'Oyun duraklatıldı', optionsPage:'Ayarlar', keysPage:'Kontroller'}[page]
     refresh()
     menu.scrollTop = 0
     heading.focus({preventScroll:true})
@@ -50,6 +56,7 @@
   const originalPause = pause
   pause = () => {
     if (!playing) return
+    opening = false
     originalPause()
     show('optionsPage')
   }
@@ -81,6 +88,7 @@
   $('resume').onclick = () => {
     card.hidden = true
     title.hidden = false
+    opening = false
     $('start').click()
   }
   $('preferences').onclick = () => show('optionsPage')
@@ -107,6 +115,7 @@
     if (card.hidden || event.code !== 'Escape' || event.repeat) return
     event.stopImmediatePropagation()
     if ($('breakPage').hidden) back()
-    else $('resume').click()
+    else if (!opening) $('resume').click()
   }, true)
+  show('breakPage')
 })()
