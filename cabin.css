@@ -41,3 +41,8 @@
   #cabin button,#cabin label {padding:10px}
 }
 
+body:has(#cabin:not([hidden])) #tag {display:none!important}
+#menu:has(#cabin:not([hidden])) {overflow-y:auto;z-index:9999}
+#cabin h2 {font-size:clamp(26px,7vw,35px)}
+#cabin label {cursor:pointer}
+@media(max-width:370px){#cabin label,#cabin button {padding:10px 7px;font-size:13px}}

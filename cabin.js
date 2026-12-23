@@ -11,6 +11,7 @@
     <div id="breakPage">
       <button id="resume">Devam et <strong>▶</strong></button>
       <button id="preferences">Ayarlar <strong>›</strong></button>
+      <button id="advancedCabin">Görüntü ve kayıt yuvaları <strong>›</strong></button>
       <button id="controls">Kontroller <strong>›</strong></button>
     </div>
     <div id="optionsPage" hidden>
@@ -41,7 +42,7 @@
     card.hidden = false
     for (const id of ['breakPage','optionsPage','keysPage']) $(id).hidden = page !== id
     $('returnPage').hidden = page === 'breakPage'
-    heading.textContent = {breakPage:'Vardiya molası', optionsPage:'Ayarlar', keysPage:'Kontroller'}[page]
+    heading.textContent = {breakPage:'Oyun duraklatıldı', optionsPage:'Ayarlar', keysPage:'Kontroller'}[page]
     refresh()
     menu.scrollTop = 0
     heading.focus({preventScroll:true})
@@ -50,7 +51,32 @@
   pause = () => {
     if (!playing) return
     originalPause()
-    show('breakPage')
+    show('optionsPage')
+  }
+  // Keep the same card when opening settings from the management screen.
+  let fromBoard = false
+  $('base').addEventListener('click', e => {
+    if (!inBase || !e.target.closest('[data-tab="5"]')) return
+    e.stopImmediatePropagation()
+    fromBoard = true
+    $('base').style.display = 'none'
+    pause()
+  }, true)
+  function back() {
+    if (!fromBoard) return show('breakPage')
+    fromBoard = false
+    card.hidden = true
+    title.hidden = false
+    $('menu').style.display = 'none'
+    playing = true
+    $('base').style.display = 'flex'
+    showBoard()
+  }
+  $('advancedCabin').onclick = () => {
+    page = 5
+    inBase = true
+    fromBoard = true
+    back()
   }
   $('resume').onclick = () => {
     card.hidden = true
@@ -59,7 +85,7 @@
   }
   $('preferences').onclick = () => show('optionsPage')
   $('controls').onclick = () => show('keysPage')
-  $('returnPage').onclick = () => show('breakPage')
+  $('returnPage').onclick = back
   slider.oninput = () => {
     g.volume = Number(slider.value) / 100
     refresh()
@@ -80,7 +106,7 @@
   window.addEventListener('keydown', event => {
     if (card.hidden || event.code !== 'Escape' || event.repeat) return
     event.stopImmediatePropagation()
-    if ($('breakPage').hidden) show('breakPage')
+    if ($('breakPage').hidden) back()
     else $('resume').click()
   }, true)
 })()

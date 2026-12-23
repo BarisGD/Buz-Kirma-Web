@@ -23,5 +23,5 @@ let sky=new`)
  vec3 facet=prism*vec3(.74,.95,1.14)*(.48+.57*sunlight+.19*altitude);
  ice=mix(ice,facet+vec3(.55,.67,.72)*lace+fres*.26,frostReady*.54*(1.-cap*.83));
  if(scar.w>0.){`)
-.replace('</html>','<link rel="stylesheet" href="./cabin.css"><script src="./cabin.js"></script></html>')
+.replace('</html>','<link rel="stylesheet" href="./cabin.css?v=7"><script src="./cabin.js?v=7"></script></html>')
 }
