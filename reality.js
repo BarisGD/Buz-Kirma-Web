@@ -1,0 +1,27 @@
+function reality(page){
+return page.replace('let sky=new',`const vista={value:0},frostReady={value:0}
+function photo(file,flag){
+ const tex=new T.TextureLoader().load(file,()=>{flag.value=1})
+ tex.colorSpace=T.SRGBColorSpace
+ tex.wrapS=tex.wrapT=T.MirroredRepeatWrapping
+ return tex
+}
+const crystalMap=photo('./crystal.jpg',frostReady)
+let sky=new`)
+.replace('uniforms:{region:',"uniforms:{peaks:{value:photo('./peaks.jpg',vista)},vista,region:")
+.replace('uniform float region;', 'uniform sampler2D peaks;uniform float vista;uniform float region;')
+.replace('gl_FragColor=vec4(col,1.);',`vec2 uvPeak=vec2(.5+(.48-atan(-d.x,-d.z))/3.141593,clamp(.13+asin(clamp(d.y,-1.,1.))*1.1,.004,.996));
+ vec3 snowPeaks=texture2D(peaks,uvPeak).rgb;
+ col=mix(col,snowPeaks,vista*(1.-.78*blizzard)*smoothstep(.02,.85,daylight)*(1.-smoothstep(.69,.86,h)));
+ gl_FragColor=vec4(col,1.);`)
+.replace('slopes[1].visible=span<43','slopes.forEach(m=>m.visible=false);coast30.visible=false')
+.replace('fieldMat.onBeforeCompile=shader=>{',`fieldMat.onBeforeCompile=shader=>{
+ shader.uniforms.crystalMap={value:crystalMap}
+ shader.uniforms.frostReady=frostReady
+ shader.fragmentShader='uniform sampler2D crystalMap;uniform float frostReady;\\n'+shader.fragmentShader`)
+.replace('if(scar.w>0.){',`vec3 prism=texture2D(crystalMap,inner*.112+.5).rgb;
+ vec3 facet=prism*vec3(.74,.95,1.14)*(.48+.57*sunlight+.19*altitude);
+ ice=mix(ice,facet+vec3(.55,.67,.72)*lace+fres*.26,frostReady*.54*(1.-cap*.83));
+ if(scar.w>0.){`)
+.replace('</html>','<link rel="stylesheet" href="./cabin.css"><script src="./cabin.js"></script></html>')
+}

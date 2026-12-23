@@ -1,0 +1,43 @@
+#menu:has(#cabin:not([hidden])) {
+  padding: 22px clamp(16px, 6vw, 100px);
+  background: #485d79 url("./winter.svg") 74% center / cover no-repeat;
+  align-items: flex-start;
+  z-index: 12;
+}
+#menu [hidden] { display:none !important }
+#cabin {
+  --rust:#aa401d;
+  width:min(390px,100%);
+  margin:auto 0;
+  padding:clamp(18px,3vw,29px);
+  color:#233c3d;
+  background:linear-gradient(110deg,#fff9e7,#fff2d4);
+  border-top:7px solid var(--rust);
+  border-radius:5px;
+  box-shadow:0 18px 45px #132f4059,0 2px 5px #132f4033;
+  transform:rotate(-1deg);
+  font:600 16px system-ui;
+}
+#cabin .lake {color:var(--rust);letter-spacing:.16em;font-size:12px;font-weight:800}
+#cabin h2 {font: bold 35px Georgia,serif;margin:10px 0 19px;letter-spacing:-.04em;outline:none}
+#cabin button,#cabin label {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:#6436060e;color:inherit;border-radius:4px;
+  width:100%;margin:8px 0 0;padding:14px;font:inherit;
+}
+#cabin button:hover:not(:disabled){background:#eddbb8}
+#cabin button:focus-visible,#cabin input:focus-visible{outline:3px solid #256762;outline-offset:2px}
+#cabin button:disabled {opacity:.55;cursor:default}
+#cabin #resume,#cabin #returnPage {background:var(--rust);color:white;font-weight:750}
+#cabin #resume:hover,#cabin #returnPage:hover {background:#8a3014}
+#cabin output,#cabin #optionsPage strong {color:var(--rust);font-size:.93em}
+#cabin output {min-width:3em;text-align:right}
+#cabin input {accent-color:var(--rust);width:34%;margin-left:auto;cursor:pointer}
+#saveNote {font-size:13px;color:#536057;margin-top:18px}
+#keysPage {font-size:14px;line-height:2}
+@media(max-height:540px),(max-width:420px){
+  #cabin {transform:none;font-size:14px;padding:16px}
+  #cabin h2 {font-size:28px;margin:6px 0 12px}
+  #cabin button,#cabin label {padding:10px}
+}
+
