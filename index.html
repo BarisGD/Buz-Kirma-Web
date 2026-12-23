@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Çam Gölü • Buz Kırma</title><style>body{background:#09273e;color:white;display:grid;place-content:center;text-align:center;height:100vh;margin:0;font:16px system-ui}h1{font-size:40px}progress{accent-color:#8ee4fa;width:290px}</style><main><h1>Çam Gölü</h1><p id="msg">Buzul hazırlanıyor…</p><progress max="4" value="0"></progress></main><script>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Çam Gölü • Buz Kırma</title><style>body{background:#09273e;color:white;display:grid;place-content:center;text-align:center;height:100vh;margin:0;font:16px system-ui}h1{font-size:40px}progress{accent-color:#8ee4fa;width:290px}</style><main><h1>Çam Gölü</h1><p id="msg">Buzul hazırlanıyor…</p><progress max="4" value="0"></progress></main><script src="./fracture29.js?v=29"></script><script>
 (async()=>{
 try{
 const parts=await Promise.all([0,1,2,3].map(async i=>{
@@ -12,7 +12,7 @@ const html=await new Response(new Blob(parts).stream().pipeThrough(new Decompres
 if(html.byteLength!==11863902)throw Error()
 const page=new TextDecoder().decode(html)
 document.open()
-document.write(page)
+document.write(fracture29(page))
 document.close()
 }catch(e){document.getElementById('msg').textContent='Oyun yüklenemedi. Güncel bir tarayıcıda sayfayı yenile.'}
 })()
