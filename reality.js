@@ -23,5 +23,12 @@ let sky=new`)
  vec3 facet=prism*vec3(.74,.95,1.14)*(.48+.57*sunlight+.19*altitude);
  ice=mix(ice,facet+vec3(.55,.67,.72)*lace+fres*.26,frostReady*.54*(1.-cap*.83));
  if(scar.w>0.){`)
+.replace("const woodCabin=addArt('Lodge',scene)",'')
+.replace(/;const lodge=woodCabin[^}]+(?=})/,'')
+.replace('g.viewAngles=[.48,.248]','g.viewAngles=[.525,.25]')
+.replaceAll('yaw=.48;pitch=.248','yaw=.525;pitch=.25')
+.replaceAll('pitch=.248;yaw=.48','pitch=.25;yaw=.525')
+.replace('yaw=g.viewAngles?.[0]??.48,pitch=g.viewAngles?.[1]??.217','yaw=g.viewAngles?.[0]??.525,pitch=g.viewAngles?.[1]??.25')
+.replace('ac,timer,saveOK=true','ac,timer,saveOK=true; if(yaw===.48&&pitch===.248){yaw=.525;pitch=.25}')
 .replace('</html>','<link rel="stylesheet" href="./cabin.css?v=7"><script src="./cabin.js?v=7"></script></html>')
 }
